@@ -116,6 +116,25 @@ if (flag('init')) {
 }
 if (!manifest) die('No hub yet. Run with --init first.');
 
+if (flag('rotate')) {
+  // Change the shared password: decrypt every HQ page with HQ_PASSWORD, re-encrypt with HQ_NEW_PASSWORD.
+  const NEW = process.env.HQ_NEW_PASSWORD;
+  if (!NEW) die('Set HQ_NEW_PASSWORD.');
+  const files = [];
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const f = path.join(d, e.name); e.isDirectory() ? walk(f) : f.endsWith('.html') && files.push(f); });
+  walk(HQ);
+  for (const f of files) {
+    const out = path.join(tmp, 'rot', path.relative(HQ, path.dirname(f)));
+    run([f, '--decrypt', '-p', PW, '-d', out]);
+    const dec = path.join(out, path.basename(f));
+    if (!fs.existsSync(dec)) die('Could not decrypt ' + f + '; nothing changed for it.');
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    execFileSync('npx', [...STATICRYPT, dec, '-p', NEW, '-d', path.dirname(f), '--short', ...BRAND], { cwd: ROOT, stdio: 'pipe' });
+  }
+  console.log(`✔ Re-encrypted ${files.length} HQ page(s) with the new password.`);
+  process.exit(0);
+}
+
 if (flag('list')) {
   for (const a of AREAS) {
     const ps = manifest.pages.filter((p) => p.area === a.id);

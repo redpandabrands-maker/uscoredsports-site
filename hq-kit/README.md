@@ -15,6 +15,7 @@ export HQ_PASSWORD='…'          # ask the user; never write it to a file or co
 node hq-kit/publish.mjs --list
 node hq-kit/publish.mjs --area <area> --slug <slug> --title "…" --summary "…" --source "…" --content /tmp/hq-src/<slug>.html
 node hq-kit/publish.mjs --archive --area <area> --slug <slug>
+HQ_NEW_PASSWORD='…' node hq-kit/publish.mjs --rotate   # change the shared password (re-encrypts every page)
 ```
 Areas: sales, advertising, inventory, finance, product, strategy (max 8 live pages each).
 The script refuses a wrong password, refuses content files inside the repo, and refuses a 9th page in an area.
