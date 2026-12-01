@@ -3,29 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>U Scored Sports</title>
-<meta name="description" content="U Scored Sports — playful, quality sports balls. Shop on Amazon.">
+<title>U Scored Sports — Soft indoor sports balls for kids</title>
+<meta name="description" content="U Scored Sports makes In The House: soft, safe sports balls built for playing indoors. Soccer balls, volleyballs and footballs for ages 3+. Shop on Amazon.">
+<meta property="og:title" content="U Scored Sports — You shoot, you score">
+<meta property="og:description" content="Soft, safe In The House sports balls for indoor play. Shop on Amazon.">
+<meta property="og:image" content="https://uscoredsports.com/assets/uscored-badge.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    min-height: 100vh; display: grid; place-items: center;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #0f1b2d; color: #fff; text-align: center; padding: 24px;
+  :root{
+    --forest:#03352e; --sage:#72835c; --cream:#f3ede6; --cream-2:#e7ddd3;
+    --ink:#1d2a26; --muted:#5b6762; --white:#fff;
+    --radius:22px;
   }
-  h1 { font-size: clamp(2.2rem, 7vw, 4rem); letter-spacing: -0.02em; }
-  p { margin-top: 12px; font-size: 1.15rem; opacity: .8; }
-  a {
-    display: inline-block; margin-top: 28px; padding: 14px 28px; border-radius: 999px;
-    background: #ff9900; color: #111; font-weight: 700; text-decoration: none;
-  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1120px,92vw);margin:0 auto}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--forest);line-height:1.1}
+  .eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--sage)}
+  .btn{display:inline-flex;align-items:center;gap:.5em;padding:.95em 1.6em;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(3,53,46,.18)}
+  .btn-primary{background:var(--forest);color:var(--cream)}
+  .btn-ghost{border:2px solid var(--forest);color:var(--forest)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:rgba(243,237,230,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(3,53,46,.08)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:Fraunces,serif;font-weight:800;color:var(--forest);font-size:1.15rem}
+  .brand img{width:40px;height:40px;border-radius:50%}
+  .navlinks{display:flex;gap:1.6rem;align-items:center}
+  .navlinks a{text-decoration:none;font-weight:500;font-size:.95rem}
+  .navlinks a.btn{padding:.6em 1.2em;font-size:.9rem}
+  @media(max-width:700px){.navlinks a:not(.btn){display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 88px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:.35em 0 .4em}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:34ch}
+  .hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+  .badge{border-radius:50%;box-shadow:0 30px 60px rgba(3,53,46,.25);width:min(420px,80vw);margin:0 auto;transform:rotate(-4deg)}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero p{margin:0 auto}.hero .ctas{justify-content:center}}
+
+  /* line intro */
+  .line{background:var(--forest);color:var(--cream);padding:88px 0;border-radius:40px 40px 0 0}
+  .line-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+  .line h2{color:var(--cream);font-size:clamp(2rem,4vw,3rem);margin:.4em 0}
+  .line p{color:#cfd8cf;font-size:1.08rem}
+  .line .ith{background:var(--cream);border-radius:var(--radius);padding:28px}
+  .points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2rem}
+  .point{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px}
+  .point b{display:block;font-family:Fraunces,serif;font-size:1.15rem;color:var(--white)}
+  .point span{font-size:.92rem;color:#cfd8cf}
+  @media(max-width:820px){.line-grid{grid-template-columns:1fr}.line .ith{max-width:280px}.points{grid-template-columns:1fr}}
+
+  /* products */
+  .products{padding:96px 0}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+  .section-head h2{font-size:clamp(2rem,4vw,2.8rem);margin-top:.3em}
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap}
+  .filters button{font:inherit;font-weight:600;font-size:.9rem;border:2px solid var(--forest);background:transparent;color:var(--forest);padding:.45em 1.1em;border-radius:999px;cursor:pointer}
+  .filters button.on{background:var(--forest);color:var(--cream)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+  .card{background:var(--white);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(3,53,46,.06);transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(3,53,46,.12)}
+  .card .tile{aspect-ratio:1/1;display:grid;place-items:center;background:var(--tile,#e7ddd3);position:relative}
+  .card .tile img.mark{width:62%}
+  .card .tile img.photo{width:100%;height:100%;object-fit:cover}
+  .tag{position:absolute;top:14px;left:14px;background:var(--forest);color:var(--cream);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35em .8em;border-radius:999px}
+  .card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{font-size:1.2rem}
+  .card p{font-size:.92rem;color:var(--muted);flex:1}
+  .card a.shop{margin-top:10px;font-weight:700;text-decoration:none;color:var(--forest)}
+  .card a.shop:hover{text-decoration:underline}
+
+  /* feature photo */
+  .feature{padding:0 0 96px}
+  .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--cream-2);border-radius:32px;overflow:hidden}
+  .feature-grid img{width:100%;height:100%;object-fit:cover}
+  .feature-grid .copy{padding:56px}
+  .feature-grid h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:.4em 0 .5em}
+  .feature-grid p{color:var(--muted);margin-bottom:1.6rem}
+  @media(max-width:820px){.feature-grid{grid-template-columns:1fr}.feature-grid .copy{padding:36px}}
+
+  /* contact / footer */
+  .contact{background:var(--sage);color:var(--white);padding:80px 0;text-align:center}
+  .contact h2{color:var(--white);font-size:clamp(2rem,4vw,2.8rem);margin-bottom:.4em}
+  .contact p{opacity:.9;margin-bottom:1.8rem}
+  .contact .btn-primary{background:var(--forest)}
+  footer{background:var(--forest);color:#b9c4bc;padding:28px 0;font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:#b9c4bc}
 </style>
 </head>
 <body>
-  <main>
-    <h1>U Scored Sports</h1>
-    <p>New site coming soon.</p>
-    <a href="https://www.amazon.com/s?k=U+Scored+Sports">Shop us on Amazon</a>
-  </main>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top"><img src="assets/favicon.png" alt="">U Scored Sports</a>
+    <div class="navlinks">
+      <a href="#in-the-house">In The House</a>
+      <a href="#shop">Products</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-primary" href="https://www.amazon.com/s?k=U+Scored+Sports" target="_blank" rel="noopener">Shop on Amazon</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">You shoot, you score</div>
+        <h1>Game day, any day. Even indoors.</h1>
+        <p>U Scored Sports makes soft, colorful sports balls that kids can actually play with in the house.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#shop">See the lineup</a>
+          <a class="btn btn-ghost" href="https://www.amazon.com/s?k=U+Scored+Sports" target="_blank" rel="noopener">Shop on Amazon →</a>
+        </div>
+      </div>
+      <img class="badge" src="assets/uscored-badge.png" alt="U Scored Sports — You shoot, you score">
+    </div>
+  </section>
+
+  <section class="line" id="in-the-house">
+    <div class="wrap line-grid">
+      <div class="ith"><img src="assets/ith-sports.png" alt="In The House Sports logo"></div>
+      <div>
+        <div class="eyebrow" style="color:#a9b98f">Our product line</div>
+        <h2>In The House</h2>
+        <p>Real soccer balls, volleyballs and footballs, made soft and safe for indoor use. So the living room becomes the field, and the lamps survive.</p>
+        <div class="points">
+          <div class="point"><b>Soft &amp; safe</b><span>Built for indoor play</span></div>
+          <div class="point"><b>Ages 3+</b><span>Sized for little hands and big kicks</span></div>
+          <div class="point"><b>Fun designs</b><span>Colors kids pick themselves</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">The lineup</div>
+          <h2>Pick your ball</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter products">
+          <button class="on" data-f="all">All</button>
+          <button data-f="soccer">Soccer</button>
+          <button data-f="volleyball">Volleyball</button>
+          <button data-f="football">Football</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap feature-grid">
+      <img src="assets/volleyball-closeup.jpg" alt="In The House volleyball close-up">
+      <div class="copy">
+        <div class="eyebrow">Why In The House</div>
+        <h2>Big-kid sports. Living-room safe.</h2>
+        <p>Every In The House ball is soft to the touch and made for indoor play, so kids can practice their kicks, bumps and spirals all year long, rain or shine.</p>
+        <a class="btn btn-primary" href="https://www.amazon.com/s?k=U+Scored+Sports" target="_blank" rel="noopener">Shop the collection</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Say hello</h2>
+      <p>Questions, wholesale or partnerships, drop us a line.</p>
+      <a class="btn btn-primary" href="mailto:coach@uscoredsports.com">coach@uscoredsports.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> U Scored Sports · Red Panda, LLC · Colorado</span>
+    <span>In The House™ is sold on <a href="https://www.amazon.com/s?k=U+Scored+Sports" target="_blank" rel="noopener">Amazon</a></span>
+  </div>
+</footer>
+
+<script>
+  // Product list: edit here to add/remove products. Links go straight to each Amazon listing.
+  const products = [
+    {name:"Original Soccer Ball", sport:"soccer", asin:"B0DGWZ4HLB", tile:"#dfe8d6", blurb:"The one that started it all."},
+    {name:"Cotton Candy Soccer Ball", sport:"soccer", asin:"B0F1F53S9M", tile:"#f7d9e6", blurb:"Sweet colors, serious footwork."},
+    {name:"USA Soccer Ball", sport:"soccer", asin:"B0FCSJVW74", tile:"#dbe3f3", blurb:"Red, white and goal."},
+    {name:"Cotton Candy Patchwork Soccer Ball", sport:"soccer", asin:"B0HHG54CPN", tile:"#f4e2ec", blurb:"Our patchwork look in cotton candy.", tag:"New"},
+    {name:"Original Patchwork Soccer Ball", sport:"soccer", asin:"B0HHY5VNPJ", tile:"#e4ead9", blurb:"The original, stitched in patchwork.", tag:"New"},
+    {name:"Original Volleyball", sport:"volleyball", asin:"B0F5K1BPLG", tile:"#f2e1ea", blurb:"Soft serves for indoor rallies."},
+    {name:"Dreamy Daze Volleyball", sport:"volleyball", asin:"B0GVKJB4PS", photo:"assets/dreamy-daze.jpg", blurb:"Swirly pastel daydream of a ball."},
+    {name:"Original Patchwork Volleyball", sport:"volleyball", asin:"B0GVTHWMCL", tile:"#e6e1f2", blurb:"Patchwork panels, pillow-soft.", tag:"New"},
+    {name:"Lazer Yellow Football", sport:"football", asin:"B0FKNG9DF8", tile:"#f4f0b8", blurb:"Bright enough to find under the couch."},
+  ];
+  const marks = {soccer:"assets/ith-soccer.png", volleyball:"assets/ith-volleyball.png", football:"assets/ith-football.png"};
+  const grid = document.getElementById('grid');
+  grid.innerHTML = products.map(p => `
+    <article class="card" data-sport="${p.sport}">
+      <div class="tile" style="--tile:${p.tile||'#e7ddd3'}">
+        ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+        ${p.photo ? `<img class="photo" src="${p.photo}" alt="${p.name}">` : `<img class="mark" src="${marks[p.sport]}" alt="">`}
+      </div>
+      <div class="body">
+        <h3>${p.name}</h3>
+        <p>${p.blurb}</p>
+        <a class="shop" href="https://www.amazon.com/dp/${p.asin}" target="_blank" rel="noopener">View on Amazon →</a>
+      </div>
+    </article>`).join('');
+  document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.card').forEach(c => c.style.display = (b.dataset.f === 'all' || c.dataset.sport === b.dataset.f) ? '' : 'none');
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
