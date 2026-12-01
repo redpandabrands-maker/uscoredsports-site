@@ -1,0 +1,16 @@
+# Guardrail: raw business data never goes in this public repo.
+# Only encrypted dashboard pages (made with StatiCrypt) get committed.
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.json
+!.staticrypt.json
+*.parquet
+*.db
+*.sqlite
+data/
+raw/
+private/
+dashboards-src/
+.env*
