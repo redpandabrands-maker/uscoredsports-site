@@ -72,9 +72,10 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
   .card{background:var(--white);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(3,53,46,.06);transition:transform .2s,box-shadow .2s}
   .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(3,53,46,.12)}
-  .card .tile{aspect-ratio:1/1;display:grid;place-items:center;background:var(--tile,#e7ddd3);position:relative}
+  .card .tile{aspect-ratio:1/1;display:grid;place-items:center;background:var(--tile,#e7ddd3);position:relative;overflow:hidden}
   .card .tile img.mark{width:62%}
-  .card .tile img.photo{width:100%;height:100%;object-fit:cover}
+  .card .tile.has-photo{background:#fff}
+  .card .tile img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%}
   .tag{position:absolute;top:14px;left:14px;background:var(--forest);color:var(--cream);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35em .8em;border-radius:999px}
   .card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
   .card h3{font-size:1.2rem}
@@ -196,13 +197,13 @@
 <script>
   // Product list: edit here to add/remove products. Links go straight to each Amazon listing.
   const products = [
-    {name:"Original Soccer Ball", sport:"soccer", asin:"B0DGWZ4HLB", tile:"#dfe8d6", blurb:"The one that started it all."},
-    {name:"Cotton Candy Soccer Ball", sport:"soccer", asin:"B0F1F53S9M", tile:"#f7d9e6", blurb:"Sweet colors, serious footwork."},
-    {name:"USA Soccer Ball", sport:"soccer", asin:"B0FCSJVW74", tile:"#dbe3f3", blurb:"Red, white and goal."},
+    {name:"Original Soccer Ball", sport:"soccer", asin:"B0DGWZ4HLB", photo:"assets/products/original-soccer.jpg", blurb:"The one that started it all."},
+    {name:"Cotton Candy Soccer Ball", sport:"soccer", asin:"B0F1F53S9M", photo:"assets/products/cotton-candy-soccer.jpg", blurb:"Sweet colors, serious footwork."},
+    {name:"USA Soccer Ball", sport:"soccer", asin:"B0FCSJVW74", photo:"assets/products/usa-soccer.jpg", blurb:"Red, white and goal."},
     {name:"Cotton Candy Patchwork Soccer Ball", sport:"soccer", asin:"B0HHG54CPN", tile:"#f4e2ec", blurb:"Our patchwork look in cotton candy.", tag:"New"},
     {name:"Original Patchwork Soccer Ball", sport:"soccer", asin:"B0HHY5VNPJ", tile:"#e4ead9", blurb:"The original, stitched in patchwork.", tag:"New"},
-    {name:"Original Volleyball", sport:"volleyball", asin:"B0F5K1BPLG", tile:"#f2e1ea", blurb:"Soft serves for indoor rallies."},
-    {name:"Dreamy Daze Volleyball", sport:"volleyball", asin:"B0GVKJB4PS", photo:"assets/dreamy-daze.jpg", blurb:"Swirly pastel daydream of a ball."},
+    {name:"Original Volleyball", sport:"volleyball", asin:"B0F5K1BPLG", photo:"assets/products/original-volleyball.jpg", blurb:"Soft serves for indoor rallies."},
+    {name:"Dreamy Daze Volleyball", sport:"volleyball", asin:"B0GVKJB4PS", photo:"assets/products/dreamy-daze.jpg", blurb:"Swirly pastel daydream of a ball."},
     {name:"Original Patchwork Volleyball", sport:"volleyball", asin:"B0GVTHWMCL", tile:"#e6e1f2", blurb:"Patchwork panels, pillow-soft.", tag:"New"},
     {name:"Lazer Yellow Football", sport:"football", asin:"B0FKNG9DF8", tile:"#f4f0b8", blurb:"Bright enough to find under the couch."},
   ];
@@ -210,7 +211,7 @@
   const grid = document.getElementById('grid');
   grid.innerHTML = products.map(p => `
     <article class="card" data-sport="${p.sport}">
-      <div class="tile" style="--tile:${p.tile||'#e7ddd3'}">
+      <div class="tile${p.photo?' has-photo':''}" style="--tile:${p.tile||'#e7ddd3'}">
         ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
         ${p.photo ? `<img class="photo" src="${p.photo}" alt="${p.name}">` : `<img class="mark" src="${marks[p.sport]}" alt="">`}
       </div>
